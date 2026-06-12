@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>O Jardineiro das Estrelas</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Georgia',serif;
+}
+
+body{
+background:linear-gradient(180deg,#050816,#0f172a,#111827);
+color:white;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+pointer-events:none;
+}
+
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+
+.container{
+max-width:900px;
+width:90%;
+text-align:center;
+padding:40px;
+animation:fadeIn 1.5s ease;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(12px);
+border:1px solid rgba(255,255,255,.1);
+padding:50px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(255,255,255,.08);
+}
+
+h1{
+font-size:3rem;
+margin-bottom:30px;
+font-weight:normal;
+}
+
+p{
+font-size:1.3rem;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-size:1rem;
+background:white;
+color:#111827;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.star-big{
+font-size:90px;
+margin:30px 0;
+transition:2s;
+filter:drop-shadow(0 0 10px #fff);
+}
+
+.glow{
+color:#fff8c5;
+text-shadow:
+0 0 10px white,
+0 0 20px white,
+0 0 40px gold,
+0 0 80px gold;
+transform:scale(1.4);
+}
+
+.final{
+animation:fadeIn 3s ease;
+}
+
+.signature{
+margin-top:50px;
+font-size:1.5rem;
+opacity:0;
+animation:appear 3s forwards;
+animation-delay:4s;
+}
+
+@keyframes appear{
+to{
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+<div class="card">
+
+<h1>O Jardineiro das Estrelas</h1>
+
+<div id="content">
+
+<p>
+"Algumas das coisas mais valiosas da vida não podem ser encontradas.
+Apenas cultivadas."
+</p>
+
+<button onclick="nextChapter()">
+Começar a jornada
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const chapters = [
+
+  `
+<p>
+Dizem que existiu um homem que passou a vida colecionando tesouros.
+</p>
+
+<p>
+Ouro.<br><br>
+Joias.<br><br>
+Objetos raros.
+</p>
+
+<p>
+Ele atravessou desertos e oceanos em busca de algo que pudesse finalmente preencher o vazio que carregava.
+</p>
+
+<p>
+Mas, a cada conquista, o silêncio dentro dele permanecia o mesmo.
+</p>
+
+<button onclick="nextChapter()">
+Continuar
+</button>
+`,
+
+`
+<p>
+Numa noite muito antiga, ele encontrou uma estrela caída.
+</p>
+
+<div class="star-big">
+⭐
+</div>
+
+<p>
+Não brilhava mais.
+</p>
+
+<p>
+Parecia pequena demais para ser valiosa.
+</p>
+
+<p>
+Mesmo assim, decidiu levá-la consigo.
+</p>
+
+<button onclick="nextChapter()">
+Levar a estrela
+</button>
+`,
+
+`
+<p>
+No caminho, encontrou um velho jardineiro.
+</p>
+
+<p>
+O homem perguntou:
+</p>
+
+<p>
+"Como faço para que esta estrela volte a brilhar?"
+</p>
+
+<p>
+O jardineiro respondeu:
+</p>
+
+<p>
+"Você está fazendo a pergunta errada."
+</p>
+
+<p>
+"Estrelas não brilham porque são possuídas."
+</p>
+
+<p>
+"Brilham porque são cuidadas."
+</p>
+
+<button onclick="nextChapter()">
+Aprender mais
+</button>
+`,
+
+`
+<p>
+Então ele começou.
+</p>
+
+<p>Um pouco de atenção.</p>
+
+<p>Um pouco de paciência.</p>
+
+<p>Um pouco de tempo.</p>
+
+<p>Todos os dias.</p>
+
+<p>Sem pressa.</p>
+
+<p>Sem garantias.</p>
+
+<div id="growingStar" class="star-big">
+⭐
+</div>
+
+<button onclick="growStar()">
+Continuar
+</button>
+`,
+  `
+<p>
+Anos depois, a estrela iluminava tudo ao redor.
+</p>
+
+<div class="star-big glow">
+⭐
+</div>
+
+<p>
+E foi então que ele percebeu algo curioso.
+</p>
+
+<p>
+Não era a estrela que havia mudado.
+</p>
+
+<p>
+Era ele.
+</p>
+
+<button onclick="nextChapter()">
+O que ele descobriu?
+</button>
+`,
+
+`
+<div class="final">
+
+<div class="star-big glow">
+⭐
+</div>
+
+<p>
+Ele passou a vida procurando um tesouro.
+</p>
+
+<p>
+Mas descobriu que as coisas mais preciosas não são encontradas.
+</p>
+
+<p>
+São construídas.
+</p>
+
+<p>
+Em cada gesto de cuidado.
+</p>
+
+<p>
+Em cada momento compartilhado.
+</p>
+
+<p>
+Em cada dia em que escolhemos permanecer.
+</p>
+
+<p>
+O verdadeiro amor não transforma o mundo de uma só vez.
+</p>
+
+<p>
+Ele transforma pequenos instantes.
+</p>
+
+<p>
+E, sem percebermos, transforma uma vida inteira.
+</p>
+
+<div class="signature">
+✨ Algo especial para alguém especial ✨
+</div>
+
+</div>
+`
+];
+
+let current = 0;
+
+function nextChapter(){
+document.getElementById("content").innerHTML =
+chapters[current];
+current++;
+}
+
+function growStar(){
+
+const star =
+document.getElementById("growingStar");
+
+star.classList.add("glow");
+
+setTimeout(()=>{
+nextChapter();
+},2500);
+
+}
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.classList.add("star");
+
+star.style.width=Math.random()*3+"px";
+star.style.height=star.style.width;
+
+star.style.top=Math.random()*100+"%";
+star.style.left=Math.random()*100+"%";
+
+star.style.animationDuration=
+(Math.random()*4+2)+"s";
+
+document.getElementById("stars")
+.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
